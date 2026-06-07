@@ -260,6 +260,13 @@ writeHandle hdl bs = do
 bytesToHex :: BSS.ByteString -> String
 bytesToHex = map toUpper . BS.unpack . B16.encode
 
+-- | Decode an uppercase/lowercase hex string to a ByteString.
+hexToBytes :: String -> Either String BSS.ByteString
+hexToBytes hex =
+  case B16.decode (BS.pack (map toUpper hex)) of
+    Right bs  -> Right bs
+    Left  err -> Left $ "hexToBytes: invalid hex string: " ++ err
+
 -- | Encode a String to a UTF-8 encoded ByteString.
 str2bsUTF8 :: String -> BSS.ByteString
 str2bsUTF8 = TE.encodeUtf8 . T.pack

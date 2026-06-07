@@ -1,5 +1,9 @@
 # Revision history for pms-domain-model
 
+## 0.1.9.0 -- 2026-06-15
+
+* Added pms-infra-agent-server: TCP server listen/accept functionality for AI agents.
+
 ## 0.1.8.0 -- 2026-05-31
 
 * Added pms-infra-agent-socket, pms-infra-agent-serial.

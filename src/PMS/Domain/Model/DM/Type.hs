@@ -1789,6 +1789,190 @@ getJsonRpcAgentSerialCommand (AgentSerialWriteByteCommand d) = d^.jsonrpcAgentSe
 --------------------------------------------------------------------------------
 -- |
 --
+data AgentServerListenCommandData =
+  AgentServerListenCommandData {
+    _jsonrpcAgentServerListenCommandData   :: JsonRpcRequest
+  , _argumentsAgentServerListenCommandData :: RawJsonByteString
+  } deriving (Show, Read, Eq)
+
+$(deriveJSON defaultOptions {fieldLabelModifier = dropDataName "AgentServerListenCommandData", omitNothingFields = True} ''AgentServerListenCommandData)
+makeLenses ''AgentServerListenCommandData
+
+instance Default AgentServerListenCommandData where
+  def = AgentServerListenCommandData {
+        _jsonrpcAgentServerListenCommandData   = def
+      , _argumentsAgentServerListenCommandData = def
+      }
+
+-- |
+--
+data AgentServerCloseCommandData =
+  AgentServerCloseCommandData {
+    _jsonrpcAgentServerCloseCommandData :: JsonRpcRequest
+  } deriving (Show, Read, Eq)
+
+$(deriveJSON defaultOptions {fieldLabelModifier = dropDataName "AgentServerCloseCommandData", omitNothingFields = True} ''AgentServerCloseCommandData)
+makeLenses ''AgentServerCloseCommandData
+
+instance Default AgentServerCloseCommandData where
+  def = AgentServerCloseCommandData {
+        _jsonrpcAgentServerCloseCommandData = def
+      }
+
+-- |
+--
+data AgentServerStatusCommandData =
+  AgentServerStatusCommandData {
+    _jsonrpcAgentServerStatusCommandData :: JsonRpcRequest
+  } deriving (Show, Read, Eq)
+
+$(deriveJSON defaultOptions {fieldLabelModifier = dropDataName "AgentServerStatusCommandData", omitNothingFields = True} ''AgentServerStatusCommandData)
+makeLenses ''AgentServerStatusCommandData
+
+instance Default AgentServerStatusCommandData where
+  def = AgentServerStatusCommandData {
+        _jsonrpcAgentServerStatusCommandData = def
+      }
+
+-- |
+--
+data AgentServerEventsCommandData =
+  AgentServerEventsCommandData {
+    _jsonrpcAgentServerEventsCommandData   :: JsonRpcRequest
+  , _argumentsAgentServerEventsCommandData :: RawJsonByteString
+  } deriving (Show, Read, Eq)
+
+$(deriveJSON defaultOptions {fieldLabelModifier = dropDataName "AgentServerEventsCommandData", omitNothingFields = True} ''AgentServerEventsCommandData)
+makeLenses ''AgentServerEventsCommandData
+
+instance Default AgentServerEventsCommandData where
+  def = AgentServerEventsCommandData {
+        _jsonrpcAgentServerEventsCommandData   = def
+      , _argumentsAgentServerEventsCommandData = def
+      }
+
+-- |
+--
+data AgentServerReadCommandData =
+  AgentServerReadCommandData {
+    _jsonrpcAgentServerReadCommandData   :: JsonRpcRequest
+  , _argumentsAgentServerReadCommandData :: RawJsonByteString
+  } deriving (Show, Read, Eq)
+
+$(deriveJSON defaultOptions {fieldLabelModifier = dropDataName "AgentServerReadCommandData", omitNothingFields = True} ''AgentServerReadCommandData)
+makeLenses ''AgentServerReadCommandData
+
+instance Default AgentServerReadCommandData where
+  def = AgentServerReadCommandData {
+        _jsonrpcAgentServerReadCommandData   = def
+      , _argumentsAgentServerReadCommandData = def
+      }
+
+-- |
+--
+data AgentServerWriteCommandData =
+  AgentServerWriteCommandData {
+    _jsonrpcAgentServerWriteCommandData   :: JsonRpcRequest
+  , _argumentsAgentServerWriteCommandData :: RawJsonByteString
+  } deriving (Show, Read, Eq)
+
+$(deriveJSON defaultOptions {fieldLabelModifier = dropDataName "AgentServerWriteCommandData", omitNothingFields = True} ''AgentServerWriteCommandData)
+makeLenses ''AgentServerWriteCommandData
+
+instance Default AgentServerWriteCommandData where
+  def = AgentServerWriteCommandData {
+        _jsonrpcAgentServerWriteCommandData   = def
+      , _argumentsAgentServerWriteCommandData = def
+      }
+
+-- |
+--
+data AgentServerReadByteCommandData =
+  AgentServerReadByteCommandData {
+    _jsonrpcAgentServerReadByteCommandData   :: JsonRpcRequest
+  , _argumentsAgentServerReadByteCommandData :: RawJsonByteString
+  } deriving (Show, Read, Eq)
+
+$(deriveJSON defaultOptions {fieldLabelModifier = dropDataName "AgentServerReadByteCommandData", omitNothingFields = True} ''AgentServerReadByteCommandData)
+makeLenses ''AgentServerReadByteCommandData
+
+instance Default AgentServerReadByteCommandData where
+  def = AgentServerReadByteCommandData {
+        _jsonrpcAgentServerReadByteCommandData   = def
+      , _argumentsAgentServerReadByteCommandData = def
+      }
+
+-- |
+--
+data AgentServerWriteByteCommandData =
+  AgentServerWriteByteCommandData {
+    _jsonrpcAgentServerWriteByteCommandData   :: JsonRpcRequest
+  , _argumentsAgentServerWriteByteCommandData :: RawJsonByteString
+  } deriving (Show, Read, Eq)
+
+$(deriveJSON defaultOptions {fieldLabelModifier = dropDataName "AgentServerWriteByteCommandData", omitNothingFields = True} ''AgentServerWriteByteCommandData)
+makeLenses ''AgentServerWriteByteCommandData
+
+instance Default AgentServerWriteByteCommandData where
+  def = AgentServerWriteByteCommandData {
+        _jsonrpcAgentServerWriteByteCommandData   = def
+      , _argumentsAgentServerWriteByteCommandData = def
+      }
+
+-- |
+--
+-- |
+-- Internal event command data: client connected notification from acceptLoop.
+data AgentServerInternalClientConnectedCommandData =
+  AgentServerInternalClientConnectedCommandData
+    { _handleNameAgentServerInternalClientConnectedCommandData :: String
+    , _remoteAddrAgentServerInternalClientConnectedCommandData :: String
+    } deriving (Show, Read, Eq)
+
+makeLenses ''AgentServerInternalClientConnectedCommandData
+
+-- |
+-- Internal event command data: client disconnected notification from recvLoop.
+data AgentServerInternalClientDisconnectedCommandData =
+  AgentServerInternalClientDisconnectedCommandData
+    { _handleNameAgentServerInternalClientDisconnectedCommandData :: String
+    } deriving (Show, Read, Eq)
+
+makeLenses ''AgentServerInternalClientDisconnectedCommandData
+
+-- |
+--
+data AgentServerCommand =
+    AgentServerListenCommand                    AgentServerListenCommandData
+  | AgentServerCloseCommand                     AgentServerCloseCommandData
+  | AgentServerStatusCommand                    AgentServerStatusCommandData
+  | AgentServerEventsCommand                    AgentServerEventsCommandData
+  | AgentServerReadCommand                      AgentServerReadCommandData
+  | AgentServerWriteCommand                     AgentServerWriteCommandData
+  | AgentServerReadByteCommand                  AgentServerReadByteCommandData
+  | AgentServerWriteByteCommand                 AgentServerWriteByteCommandData
+  | AgentServerInternalClientConnectedCommand   AgentServerInternalClientConnectedCommandData
+  | AgentServerInternalClientDisconnectedCommand AgentServerInternalClientDisconnectedCommandData
+  deriving (Show, Read, Eq)
+
+-- |
+--
+getJsonRpcAgentServerCommand :: AgentServerCommand -> JsonRpcRequest
+getJsonRpcAgentServerCommand (AgentServerListenCommand    d) = d^.jsonrpcAgentServerListenCommandData
+getJsonRpcAgentServerCommand (AgentServerCloseCommand     d) = d^.jsonrpcAgentServerCloseCommandData
+getJsonRpcAgentServerCommand (AgentServerStatusCommand    d) = d^.jsonrpcAgentServerStatusCommandData
+getJsonRpcAgentServerCommand (AgentServerEventsCommand    d) = d^.jsonrpcAgentServerEventsCommandData
+getJsonRpcAgentServerCommand (AgentServerReadCommand      d) = d^.jsonrpcAgentServerReadCommandData
+getJsonRpcAgentServerCommand (AgentServerWriteCommand     d) = d^.jsonrpcAgentServerWriteCommandData
+getJsonRpcAgentServerCommand (AgentServerReadByteCommand  d) = d^.jsonrpcAgentServerReadByteCommandData
+getJsonRpcAgentServerCommand (AgentServerWriteByteCommand d) = d^.jsonrpcAgentServerWriteByteCommandData
+getJsonRpcAgentServerCommand (AgentServerInternalClientConnectedCommand   _) = def
+getJsonRpcAgentServerCommand (AgentServerInternalClientDisconnectedCommand _) = def
+
+
+--------------------------------------------------------------------------------
+-- |
+--
 data SocketEchoCommandData =
   SocketEchoCommandData {
     _jsonrpcSocketEchoCommandData :: JsonRpcRequest
@@ -1990,6 +2174,7 @@ data DomainData = DomainData {
   , _agentProcessQueueDomainData   :: TQueue AgentProcessCommand
   , _agentSocketQueueDomainData    :: TQueue AgentSocketCommand
   , _agentSerialQueueDomainData    :: TQueue AgentSerialCommand
+  , _agentServerQueueDomainData    :: TQueue AgentServerCommand
   , _socketQueueDomainData         :: TQueue SocketCommand
   , _serialQueueDomainData         :: TQueue SerialCommand
   , _promptsDomainData             :: [String]
@@ -2025,6 +2210,7 @@ defaultDomainData = do
   agentProcQ   <- newTQueueIO
   agentSocketQ <- newTQueueIO
   agentSerialQ <- newTQueueIO
+  agentServerQ <- newTQueueIO
   socketQ      <- newTQueueIO
   serialQ      <- newTQueueIO
   return DomainData {
@@ -2045,6 +2231,7 @@ defaultDomainData = do
          , _agentProcessQueueDomainData = agentProcQ
          , _agentSocketQueueDomainData  = agentSocketQ
          , _agentSerialQueueDomainData  = agentSerialQ
+         , _agentServerQueueDomainData  = agentServerQ
          , _socketQueueDomainData       = socketQ
          , _serialQueueDomainData       = serialQ
          , _promptsDomainData           = def
