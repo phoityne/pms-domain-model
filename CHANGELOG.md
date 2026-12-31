@@ -1,6 +1,6 @@
 # Revision history for pms-domain-model
 
-## Unreleased
+## 0.2.0.0 -- 2027-01-01
 
 * Add `AppendFileFileSystemCommandData` and the `AppendFileFileSystemCommand` constructor for the `pms-append-file` tool.
 
