@@ -1235,6 +1235,16 @@ data ReplaceFileFileSystemCommandData =
 makeLenses ''ReplaceFileFileSystemCommandData
 
 -- |
+-- Command data for the pms-append-file MCP tool.
+data AppendFileFileSystemCommandData =
+  AppendFileFileSystemCommandData {
+    _jsonrpcAppendFileFileSystemCommandData   :: JsonRpcRequest
+  , _argumentsAppendFileFileSystemCommandData :: RawJsonByteString
+  } deriving (Show, Read, Eq)
+
+makeLenses ''AppendFileFileSystemCommandData
+
+-- |
 --
 data FileSystemCommand =
     EchoFileSystemCommand EchoFileSystemCommandData
@@ -1246,6 +1256,7 @@ data FileSystemCommand =
   | FileInfoFileSystemCommand FileInfoFileSystemCommandData    -- ^ Get file info (line count, byte size)
   | GrepFileFileSystemCommand GrepFileFileSystemCommandData    -- ^ Grep file with regex, return JSON hits
   | ReplaceFileFileSystemCommand ReplaceFileFileSystemCommandData  -- ^ Replace literal text in a file
+  | AppendFileFileSystemCommand AppendFileFileSystemCommandData    -- ^ Append contents to the end of a file
   deriving (Show, Read, Eq)
 
 -- |
@@ -1260,6 +1271,7 @@ getJsonRpcFileSystemCommand (PatchFileFileSystemCommand d) = d^.jsonrpcPatchFile
 getJsonRpcFileSystemCommand (FileInfoFileSystemCommand d)  = d^.jsonrpcFileInfoFileSystemCommandData
 getJsonRpcFileSystemCommand (GrepFileFileSystemCommand d)  = d^.jsonrpcGrepFileFileSystemCommandData
 getJsonRpcFileSystemCommand (ReplaceFileFileSystemCommand d) = d^.jsonrpcReplaceFileFileSystemCommandData
+getJsonRpcFileSystemCommand (AppendFileFileSystemCommand d) = d^.jsonrpcAppendFileFileSystemCommandData
 
 --------------------------------------------------------------------------------
 -- |

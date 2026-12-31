@@ -1,5 +1,9 @@
 # Revision history for pms-domain-model
 
+## Unreleased
+
+* Add `AppendFileFileSystemCommandData` and the `AppendFileFileSystemCommand` constructor for the `pms-append-file` tool.
+
 ## 0.1.9.0 -- 2026-06-15
 
 * Added pms-infra-agent-server: TCP server listen/accept functionality for AI agents.
